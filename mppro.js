@@ -27,6 +27,28 @@ async function ler() {
   desenhar();
 }
 
+// Campanha de follow-up (ex.: pós-live): quem respondeu = conversa que começou depois do início da campanha.
+const pct = (a, b) => b ? Math.round(a * 100 / b) + '%' : '–';
+function blocoCampanhas(todas) {
+  const camps = (D && D.campanhas) || [];
+  return camps.map(k => {
+    const ini = new Date(k.inicio).getTime(), fim = k.fim ? new Date(k.fim).getTime() : Infinity;
+    const cs = todas.filter(c => { const t = new Date(c.inicio).getTime(); return t >= ini && t <= fim; });
+    const n = s => cs.filter(c => c.status === s).length;
+    const env = k.enviados;
+    const equipe = n('humano') + n('aluno_suporte');
+    return `<div class="mp-camp"><div class="mp-camp-top"><b>${ESC(k.nome)}</b><span>desde ${dataHora(k.inicio)}${k.fim ? '' : ' · em andamento'}</span></div>
+      <div class="mp-camp-kpis">
+        <div><b>${env == null ? '–' : env}</b><span>mensagens enviadas${env == null ? ' (total ainda não informado)' : ''}</span></div>
+        <div><b>${cs.length}</b><span>responderam${env ? ' · ' + pct(cs.length, env) + ' dos enviados' : ''}</span></div>
+        <div class="mp-ouro"><b>${n('link_enviado')}</b><span>receberam o link${cs.length ? ' · ' + pct(n('link_enviado'), cs.length) + ' de quem respondeu' : ''}</span></div>
+        <div><b>${n('conversando')}</b><span>conversando agora</span></div>
+        <div><b>${n('sem_interesse')}</b><span>sem interesse</span></div>
+        <div class="${equipe ? 'alerta' : ''}"><b>${equipe}</b><span>passaram para a equipe</span></div>
+      </div></div>`;
+  }).join('');
+}
+
 function desenhar() {
   const box = document.getElementById('mppro'); if (!box) return;
   const todas = (D && D.conversas) || [];
@@ -36,14 +58,15 @@ function desenhar() {
   if (ERRO && !D) corpo = `<div class="vazio">${ESC(ERRO)}</div>`;
   else if (!D) corpo = '<div class="vazio">Carregando…</div>';
   else corpo = `
+    ${blocoCampanhas(todas)}
     <div class="vf-kpis mp-kpis">
-      <div><b>${todas.length}</b><span>conversas sobre o MP PRO</span></div>
+      <div><b>${todas.length}</b><span>conversas no total</span></div>
       <div class="mp-ouro"><b>${n('link_enviado')}</b><span>profissionais que receberam o link</span></div>
       <div class="${n('aluno_suporte') ? 'alerta' : ''}"><b>${n('aluno_suporte')}</b><span>alunos passados para a equipe</span></div>
       <div><b>${n('investidor')}</b><span>investidores levados ao Diagnóstico</span></div>
       <div><b>${n('conversando')}</b><span>em andamento</span></div>
     </div>
-    ${!todas.length ? '<div class="vazio">Ninguém falou do MP PRO no WhatsApp desde que o agente começou (16/11). Ele responde das 8h às 20h, todos os dias.</div>'
+    ${!todas.length ? '<div class="vazio">Ninguém falou do MP PRO no WhatsApp ainda. O agente responde das 8h às 20h, todos os dias.</div>'
     : !F.aberto ? `<div class="vf-ver"><button class="vf-tudo" data-mabrir="1">Ver tudo <span>${todas.length} conversa${todas.length > 1 ? 's' : ''}</span></button></div>` : `
     <div class="vf-fil"><div class="seg"><button data-mst="todas" class="${F.st === 'todas' ? 'on' : ''}">Todas (${todas.length})</button>${
       Object.entries(ST).filter(([k]) => n(k)).map(([k, v]) => `<button data-mst="${k}" class="${F.st === k ? 'on' : ''}"><i style="background:${v[1]}"></i>${v[0]} (${n(k)})</button>`).join('')}</div></div>
@@ -57,7 +80,7 @@ function desenhar() {
           <td><button class="vb" data-mconv="${ESC(c.conversa_id)}">Ver conversa</button></td></tr>`; }).join('')}</tbody></table></div>`}
     <div class="vf-ver"><button class="vf-tudo fechar" data-mabrir="0">Recolher</button></div>`}`;
   box.innerHTML = `<div class="card vfcard mpcard"><div class="lhead"><div><h3><span class="mp-tag">MP PRO</span> Conversas sobre o MP PRO</h3>
-    <div class="c-s">Quem escreveu "MP PRO" no WhatsApp. O agente tira dúvidas com a base do Cérebro, manda o link para quem quer entrar e passa aluno com problema para a equipe (tarefa no Pipedrive e e-mail para o Marketing).</div></div>
+    <div class="c-s">Quem escreveu "MP PRO" no WhatsApp e quem respondeu ao follow-up de uma live. O agente tira dúvidas com a base do Cérebro, manda o link para quem quer entrar e passa aluno com problema para a equipe (tarefa no Pipedrive e e-mail para o Marketing).</div></div>
     ${D && D.gerado ? `<span class="lct">atualizado ${dataHora(D.gerado)}</span>` : ''}</div>${corpo}</div>`;
 }
 

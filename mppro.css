@@ -18,3 +18,16 @@ table.mp{min-width:900px}
 .pg-kpis b{display:block;font-size:24px;line-height:1.1;color:#1c1c1c}
 .pg-kpis span{font-size:12px;color:#69727d}
 .pg-kpis .pg-ok{background:#e3f2f5}.pg-kpis .pg-ok b{color:#0e7490}
+
+/* Campanhas do MP PRO (follow-up pós-live) */
+.mp-camp{border:1px solid #e4d6a7;background:#fffdf6;border-radius:12px;padding:12px 14px;margin:2px 0 14px}
+.mp-camp-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mp-camp-top span{font-size:12px;color:#69727d}
+.mp-camp-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:10px}
+.mp-camp-kpis>div{background:#f6f1e0;border-radius:10px;padding:10px 12px;min-width:0}
+.mp-camp-kpis b{display:block;font-size:24px;font-weight:600;line-height:1}
+.mp-camp-kpis span{display:block;font-size:12px;color:#69727d;margin-top:5px;line-height:1.3}
+.mp-camp-kpis .mp-ouro{background:#efe3b8}.mp-camp-kpis .mp-ouro b{color:#8a6d1d}
+.mp-camp-kpis .alerta{background:#fdecea}.mp-camp-kpis .alerta b{color:#b42318}
+@media (max-width:900px){.mp-camp-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.mp-camp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -26,12 +26,18 @@ agentes = [{"id": a, "ativo": True,
                         ("monitor", "auditou 3 conversas"), ("validador", "conferiu o Monitor"),
                         ("verificador", "separou 12 conversas paradas"), ("mppro", "mandou o link do MP PRO")]]
 
-mppro = {"turnos": [{"ref": "m%d" % i, "em": iso(hoje - datetime.timedelta(days=random.randint(0, 20))),
-                     "perfil": random.choice(["profissional", "aluno", "investidor", "curioso"]),
-                     "status": random.choice(["link_enviado", "aluno_suporte", "investidor", "conversando"]),
-                     "nome": "Contato %d" % i, "telefone": "+5527999%04d" % i,
-                     "resumo": "Consultor de investimentos, queria entender o que vem na assinatura.",
-                     "conversa_id": "x%d" % i} for i in range(23)]}
+_agora = hoje
+_ini_camp = hoje - datetime.timedelta(hours=14)
+mppro = {"gerado": iso(hoje),
+         "campanhas": [{"id": "pos-live-10-12", "nome": "Follow-up da live Consultor dos Milhões (10/12)", "inicio": iso(_ini_camp),
+                        "fim": None, "enviados": 140, "atualizado_em": iso(hoje)}],
+         "conversas": [{"chave": "k%d" % i, "conversa_id": "x%d" % i, "inicio": iso(_ini_camp + datetime.timedelta(minutes=random.randint(5, 800))),
+                        "ultimo": iso(hoje - datetime.timedelta(minutes=random.randint(1, 600))),
+                        "nome_whatsapp": "Contato %d" % i, "telefone": "+5****99%04d" % i,
+                        "perfil": random.choice(["profissional", "aluno", "investidor", "curioso"]),
+                        "status": random.choice(["link_enviado", "link_enviado", "conversando", "sem_interesse", "humano", "aluno_suporte"]),
+                        "aluno_cadastro": None, "mensagens": random.randint(1, 6),
+                        "resumo": "Consultor de investimentos, queria entender o que vem na assinatura."} for i in range(23)]}
 
 verif = {"conversas": [{"id": "v%d" % i, "nome": "Lead %d" % i, "telefone": "+5527998%04d" % i,
                         "tipo": random.choice(["lead", "lead", "cliente_aluno", "parceiro_interno"]),
